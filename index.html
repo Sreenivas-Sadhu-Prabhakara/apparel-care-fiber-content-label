@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Apparel care &amp; fibre-content label generator · Open MSME</title>
+  <meta name="description" content="Compose a draft care and fibre-content label from wording you load for the destination market — fibre percentages checked to the hundredth, every field stamped with its source. Ships no fibre names, no care phrases and no care symbols.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Apparel care &amp; fibre-content label generator · Open MSME">
+  <meta property="og:description" content="A draft care and fibre-content label for garment exporters: you load the market's wording, the tool checks what is structurally checkable and never claims the label is compliant.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">care label</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Textiles &amp; apparel · India &amp; Philippines</div>
+        <h1>Apparel care &amp; fibre-content label generator</h1>
+        <p class="lede">Compose a <strong>draft</strong> care and fibre-content label from wording <em>you</em> load for the destination market. Fibre percentages are checked to the hundredth of a percent — including what the label would actually print — and every field carries the source it came from.</p>
+        <div class="who">
+          <span class="pill">Garment exporters &amp; private-label makers</span>
+          <span class="pill reg">EU 1007/2011 · 16 CFR 423 · IS 15351</span>
+          <span class="pill">Nothing leaves your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="warnbox">
+        <h2>Read this before you use it</h2>
+        <ul>
+          <li><strong>This tool never says a label is compliant, and it cannot.</strong> Everything it produces is a <strong>draft</strong>. Wrong fibre wording or the wrong symbol set means a rejected or seized shipment, so the wording, the arrangement and the symbols must be confirmed against the destination market's <em>current</em> rules and — in practice — agreed with your buyer and your label supplier before artwork is cut.</li>
+          <li><strong>It ships no fibre names and no care phrases.</strong> Permitted fibre names and required care terminology are enumerated in the regulations — <a href="#instruments">the real instruments are named below</a> — and approximating them is exactly how a label gets rejected. You load a wording set per market, stamped with its source and version, and the tool reports anything that is <em>not</em> in it rather than passing it.</li>
+          <li><strong>It ships no care symbols.</strong> The GINETEX care symbols are trademarked and their use is licensed. This tool draws none of them. Where a symbol belongs, it prints a placeholder carrying whatever reference you give for your <em>own</em> licensed artwork — your buyer or label supplier normally provides the approved artwork.</li>
+          <li><strong>The label layout is this tool's own working arrangement</strong>, not a reproduction of any prescribed or published format. It lives in one file, <code>assets/layout.js</code>.</li>
+        </ul>
+      </div>
+
+      <div class="cols calc">
+        <section class="card inputs">
+          <h2>Inputs</h2>
+
+          <h3 class="sub-h">1 · Wording set for the destination market</h3>
+          <div class="field">
+            <label for="setfile">Load a wording set (JSON)</label>
+            <input type="file" id="setfile" accept=".json,application/json">
+            <p class="field hint tight">Start from <a href="wording/TEMPLATE.wording.json" download>TEMPLATE.wording.json</a> and fill it from the instrument itself. Or paste the file below.</p>
+          </div>
+          <div class="field">
+            <label for="setpaste">…or paste it</label>
+            <textarea id="setpaste" rows="3" spellcheck="false" placeholder='{"format":"openmsme-wording-set-v1", …}'></textarea>
+            <div class="btnrow narrow">
+              <button class="btn ghost" id="setload" type="button">Load pasted set</button>
+              <button class="btn ghost" id="setclear" type="button">Unload set</button>
+            </div>
+          </div>
+          <div id="setinfo" class="setinfo none">No wording set loaded.</div>
+          <div class="confirm">
+            <input type="checkbox" id="verified">
+            <label for="verified" id="verified-label">I have checked every fibre name and care phrase in this set against the current text of the instrument it names.</label>
+          </div>
+
+          <h3 class="sub-h">2 · Fibre composition</h3>
+          <div id="fibres"></div>
+          <div class="btnrow flush">
+            <button class="btn ghost" id="addfibre" type="button">Add fibre</button>
+          </div>
+          <div class="runtot" id="runtot">Total —</div>
+
+          <div class="row2 spaced">
+            <div class="field">
+              <label for="dp">Decimals printed</label>
+              <select id="dp">
+                <option value="2">2 — 33.33%</option>
+                <option value="1">1 — 33.3%</option>
+                <option value="0">0 — 33%</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="order">Order on the label <span class="hint">check current rules</span></label>
+              <select id="order">
+                <option value="desc">Largest share first</option>
+                <option value="entry">As entered</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pctpos">Percentage position</label>
+            <select id="pctpos">
+              <option value="before">55% Fibre</option>
+              <option value="after">Fibre 55%</option>
+            </select>
+          </div>
+
+          <h3 class="sub-h">3 · Tolerance on the total <span class="hint">check current rules</span></h3>
+          <p class="field hint lead">Tolerance allowances do exist in the regulations, but they are rule-specific and conditional. This tool invents none: leave it at zero unless you have the rule in front of you, and then name it. A tolerance with no stated basis blocks the label.</p>
+          <div class="row2">
+            <div class="field">
+              <label for="tol">Allowance</label>
+              <div class="inp has-suf">
+                <input type="number" id="tol" min="0" max="10" step="0.01" inputmode="decimal" value="0">
+                <span class="suf">pts</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tolbasis">Rule and edition relied on</label>
+              <input type="text" id="tolbasis" placeholder="e.g. <instrument>, <article>, <edition>" autocomplete="off">
+            </div>
+          </div>
+
+          <h3 class="sub-h">4 · Care instructions</h3>
+          <div id="care"><div class="emptylist">Load a wording set to pick care instructions.</div></div>
+
+          <h3 class="sub-h">5 · The rest of the label</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="brand">Brand / label name</label>
+              <input type="text" id="brand" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="style">Style / article number</label>
+              <input type="text" id="style" autocomplete="off">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="size">Size designation <span class="hint">as the buyer specifies</span></label>
+              <input type="text" id="size" autocomplete="off" placeholder="e.g. M / EU 40">
+            </div>
+            <div class="field">
+              <label for="origin">Country of origin line</label>
+              <input type="text" id="origin" autocomplete="off" placeholder="e.g. Made in India">
+            </div>
+          </div>
+          <div class="field">
+            <label for="extra">Extra lines <span class="hint">one per line — importer details, lot, your own identifier</span></label>
+            <textarea id="extra" rows="3" spellcheck="false"></textarea>
+          </div>
+
+          <h3 class="sub-h">6 · Printed size</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="w">Label width</label>
+              <div class="inp has-suf">
+                <input type="number" id="w" min="20" max="200" step="1" inputmode="numeric" value="40">
+                <span class="suf">mm</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="h">Label height</label>
+              <div class="inp has-suf">
+                <input type="number" id="h" min="20" max="300" step="1" inputmode="numeric" value="60">
+                <span class="suf">mm</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="showsrc">Source annotations</label>
+            <select id="showsrc">
+              <option value="off">Off — print as the label reads</option>
+              <option value="on">On — print each field's source underneath</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card checkscard sticky">
+          <h2>Checks &amp; draft label</h2>
+          <ul class="checks" id="checks"></ul>
+
+          <div class="sizebar" id="sizebar">—</div>
+          <div class="labelwrap">
+            <div class="label" id="label"></div>
+          </div>
+          <p class="overflow-note" id="overflow"></p>
+          <div class="mm-probe" id="mmprobe" aria-hidden="true"></div>
+          <p class="printnote" id="printnote"></p>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print draft</button>
+            <button class="btn ghost" id="copy" type="button">Copy as text</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>What it actually checks</h2>
+        <p>The engineering in this tool is the arithmetic, because the arithmetic is the part that <em>is</em> checkable without a lawyer. Percentages are held as <strong>integer hundredths of a percent</strong> — 33.33% is the number 3333, never a binary float — so a composition either sums to exactly 100.00 or it does not.</p>
+        <ul>
+          <li><strong>The stored total.</strong> The shares must sum to exactly 100.00%. Anything else is reported with the exact shortfall or excess, not rounded away. An input with a third decimal is <em>refused</em> rather than rounded for you.</li>
+          <li><strong>The printed total.</strong> This is the one that bites. A composition stored as 33.33 / 33.33 / 33.34 sums to exactly 100.00 — but printed at one decimal it reads <code>33.3 / 33.3 / 33.3</code>, which is 99.9 on the physical label. The tool re-sums what it would actually print at your chosen precision and blocks the mismatch.</li>
+          <li><strong>Shares that vanish.</strong> 0.4% printed at zero decimals reads as <code>0%</code>, even when the printed shares still add to 100. Blocked.</li>
+          <li><strong>Every fibre name against the loaded set.</strong> A name that is not in it is reported as <em>not verifiable from this tool's data</em> — never as acceptable. A care instruction left over from another market's set is caught the same way.</li>
+          <li><strong>The wording set's own provenance.</strong> A set with no market, instrument, source title, version or retrieval date is rejected outright; duplicates and unreadable entries are named, not dropped quietly.</li>
+          <li><strong>The confirmation gate.</strong> A loaded set counts as unverified until you tick the confirmation — and a file cannot assert its own verification, because the box resets on every load.</li>
+        </ul>
+        <p>While <em>any</em> of those is unresolved the label prints as <strong>DRAFT — NOT FOR PRODUCTION</strong> with a black stamp band, and the failing fields are marked on the label itself. When they all pass it prints as <strong>DRAFT — structural checks passed</strong>. There is no third state: nothing this tool produces is ever marked compliant.</p>
+
+        <h2 id="instruments">The instruments this is about</h2>
+        <p>These are the real instruments that govern the wording you load. This tool names them so you know what to read; it reproduces no article, section or permitted term from any of them.</p>
+        <table class="breakdown">
+          <tbody>
+            <tr><td><strong>EU</strong></td><td>Regulation (EU) No 1007/2011 — fibre names and related labelling and marking of the fibre composition of textile products</td></tr>
+            <tr><td><strong>US</strong></td><td>FTC Care Labeling Rule, 16 CFR Part 423; and the Textile Fiber Products Identification Act</td></tr>
+            <tr><td><strong>India</strong></td><td>BIS IS 15351 — textile care labelling, alongside the applicable packaged-commodities declarations</td></tr>
+            <tr><td><strong>Symbols</strong></td><td>The GINETEX care symbols are trademarked and licensed by the rights holder — not reproduced here</td></tr>
+          </tbody>
+        </table>
+        <div class="note">Fibre names, care terminology, tolerances and the required order of the lines are <strong>not</strong> shipped with this tool and are not quoted anywhere in it. Read them from the instrument that applies to your destination market, and confirm the finished artwork with your buyer and your label supplier.</div>
+
+        <h2>Sister tool</h2>
+        <p>Preparing the paperwork for the same shipment? <a href="https://sreenivas-sadhu-prabhakara.github.io/apparel-export-document-pack-generator/">Apparel Export Document Pack Generator</a> builds the proforma invoice, commercial invoice and packing list from one order record. This tool owns the care and fibre-content label; that one owns the document pack.</p>
+
+        <details class="assumptions">
+          <summary>Scope &amp; limits</summary>
+          <p>Everything stays in your browser. There are no network calls, no analytics and no storage of your data beyond the page you have open — reloading starts a blank label, and the wording set has to be loaded again.</p>
+          <p>The tool does not decide which market's rules apply to a shipment, does not translate wording, does not check language requirements, does not size or typeset artwork for a specific label stock, and does not validate an identifier such as an importer's registered number against any register. It does not know your buyer's own labelling manual, which frequently goes further than the regulation.</p>
+          <p>Printing uses your browser's print dialogue. Set the scale to 100% and no "fit to page", or the millimetre size on paper will not be the millimetre size on screen.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/label.js"></script>
+  <script src="assets/layout.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

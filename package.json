@@ -1,0 +1,6 @@
+{
+  "name": "apparel-care-fiber-content-label",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

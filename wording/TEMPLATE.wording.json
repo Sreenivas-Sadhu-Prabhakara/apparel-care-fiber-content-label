@@ -1,0 +1,53 @@
+{
+  "format": "openmsme-wording-set-v1",
+
+  "_how_to_use_this_file": [
+    "This tool ships NO fibre names and NO care phrases. Permitted fibre names and required",
+    "care terminology are enumerated in the regulations, and approximating them is how a",
+    "label gets rejected — so you fill this file from the instrument itself, for ONE",
+    "destination market, and you keep it under your own version control.",
+    "Make one copy per market you ship to, e.g. eu.wording.json, us.wording.json, in.wording.json.",
+    "Keys beginning with an underscore are ignored by the tool; delete them or keep them as notes.",
+    "The instruments that enumerate this wording are, for the markets in this tool's scope:",
+    "  EU  — Regulation (EU) No 1007/2011 on fibre names and related labelling of textile products",
+    "  US  — FTC Care Labeling Rule, 16 CFR Part 423, and the Textile Fiber Products Identification Act",
+    "  IN  — BIS IS 15351 (textile care labelling), alongside the applicable packaged-commodities rules",
+    "Copy the terms from the current text of the instrument you name below. Do not copy them",
+    "from this tool, from a blog, or from another supplier's label."
+  ],
+
+  "market": "",
+  "instrument": "",
+  "sourceTitle": "",
+  "sourceUrl": "",
+  "sourceVersion": "",
+  "retrieved": "",
+
+  "tolerance": {
+    "hundredths": 0,
+    "basis": ""
+  },
+  "_tolerance_note": [
+    "hundredths = the allowance, in hundredths of one percentage point, by which the declared",
+    "fibre percentages may differ from 100.00. Tolerances DO exist in the regulations but they",
+    "are rule-specific and conditional. This tool invents none: leave it 0 unless you have the",
+    "rule in front of you, and then write the rule and edition you are relying on into basis.",
+    "A tolerance with an empty basis blocks the label."
+  ],
+
+  "fibreNames": [],
+  "_fibreNames_shape": [
+    { "name": "<a permitted fibre name, copied exactly from the instrument named above>",
+      "cite": "<where in that instrument you read it — leave blank to fall back to sourceTitle + sourceVersion>" }
+  ],
+
+  "carePhrases": [],
+  "_carePhrases_shape": [
+    { "id": "<your own short id, e.g. wash-30>",
+      "text": "<the care wording, copied exactly from the instrument or from your buyer's approved wording>",
+      "category": "<your own grouping for the picker, e.g. Washing / Bleaching / Drying / Ironing / Professional care>",
+      "cite": "<where you read it>" }
+  ],
+
+  "notes": ""
+}

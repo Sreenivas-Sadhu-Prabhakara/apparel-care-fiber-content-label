@@ -1,0 +1,117 @@
+/* Tool-specific styles. The shared design system is in style.css; the accent in accent.css. */
+
+.warnbox { background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line));
+  border-left:4px solid var(--bad); border-radius:var(--radius); padding:14px 16px; margin:18px 0 0; }
+.warnbox h2 { margin:0 0 8px; font-size:1rem; }
+.warnbox ul { margin:0; padding-left:20px; }
+.warnbox li { color:var(--ink-2); font-size:.9rem; margin:4px 0; }
+
+textarea { width:100%; font:inherit; font-size:.9rem; padding:10px 12px; border-radius:9px; border:1px solid var(--line-2);
+  background:var(--surface); color:var(--ink); resize:vertical; }
+textarea:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+input[type=file] { font-size:.85rem; color:var(--ink-2); max-width:100%; }
+
+.sub-h { font-size:.78rem; font-family:var(--mono); text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3);
+  margin:22px 0 10px; padding-top:14px; border-top:1px solid var(--line); }
+.sub-h:first-of-type { margin-top:0; padding-top:0; border-top:none; }
+.sub-h .hint { font-family:var(--sans); text-transform:none; letter-spacing:0; font-weight:400; color:var(--warn); }
+
+/* loaded wording set */
+.setinfo { font-size:.85rem; border:1px dashed var(--line-2); border-radius:9px; padding:12px 14px; margin:10px 0; background:var(--surface-2); }
+.setinfo dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; margin:0; }
+.setinfo dt { color:var(--ink-3); font-size:.78rem; }
+.setinfo dd { margin:0; color:var(--ink); word-break:break-word; }
+.setinfo.none { border-color:var(--bad); color:var(--bad); }
+.confirm { display:flex; gap:10px; align-items:flex-start; font-size:.86rem; color:var(--ink-2);
+  border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line)); background:color-mix(in srgb,var(--warn) 8%,var(--surface));
+  border-radius:9px; padding:12px 14px; margin:10px 0 0; }
+.confirm input { margin-top:3px; flex:none; width:16px; height:16px; accent-color:var(--tool); }
+
+/* fibre rows */
+.fibre-row { display:grid; grid-template-columns:1fr 104px 34px; gap:8px; margin-bottom:8px; align-items:center; }
+.fibre-row .x { font:inherit; cursor:pointer; border:1px solid var(--line-2); background:var(--surface); color:var(--ink-3);
+  border-radius:8px; height:38px; line-height:1; }
+.fibre-row .x:hover { color:var(--bad); border-color:var(--bad); }
+.runtot { font-family:var(--mono); font-size:.86rem; margin-top:8px; color:var(--ink-2); }
+.runtot b { font-variant-numeric:tabular-nums; }
+.runtot.ok b { color:var(--ok); } .runtot.bad b { color:var(--bad); }
+
+/* care picker */
+.care-group { margin-bottom:14px; }
+.care-group > h4 { margin:0 0 6px; font-size:.82rem; color:var(--ink-3); font-weight:600; }
+.care-item { border:1px solid var(--line); border-radius:9px; padding:9px 11px; margin-bottom:6px; background:var(--surface); }
+.care-item > label { display:flex; gap:9px; align-items:flex-start; font-size:.9rem; color:var(--ink); cursor:pointer; }
+.care-item input[type=checkbox] { margin-top:3px; flex:none; width:16px; height:16px; accent-color:var(--tool); }
+.care-item .cite { display:block; font-size:.72rem; color:var(--ink-3); font-family:var(--mono); margin-top:3px; }
+.care-item .symref { margin-top:8px; }
+.care-item .symref input { font-size:.82rem; padding:7px 10px; }
+.care-item .symref label { display:block; font-size:.72rem; color:var(--ink-3); margin-bottom:3px; }
+.emptylist { font-size:.86rem; color:var(--ink-3); border:1px dashed var(--line-2); border-radius:9px; padding:14px; text-align:center; }
+
+/* checks */
+.checks { list-style:none; padding:0; margin:0; font-size:.87rem; }
+.checks li { padding:9px 11px; border-radius:8px; margin-bottom:6px; border:1px solid var(--line); }
+.checks li .lv { font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:2px; }
+.checks li.error { background:color-mix(in srgb,var(--bad) 8%,var(--surface)); border-color:color-mix(in srgb,var(--bad) 35%,var(--line)); }
+.checks li.error .lv { color:var(--bad); }
+.checks li.warn { background:color-mix(in srgb,var(--warn) 8%,var(--surface)); border-color:color-mix(in srgb,var(--warn) 35%,var(--line)); }
+.checks li.warn .lv { color:var(--warn); }
+.checks li .src { display:block; font-size:.72rem; color:var(--ink-3); font-family:var(--mono); margin-top:4px; word-break:break-word; }
+.checks .clean { background:color-mix(in srgb,var(--ok) 8%,var(--surface)); border-color:color-mix(in srgb,var(--ok) 35%,var(--line)); }
+.checks .clean .lv { color:var(--ok); }
+
+/* ---- the label itself: rendered at its real printed size ---- */
+.labelwrap { display:flex; justify-content:center; padding:14px; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); overflow:auto; }
+.label {
+  width:var(--lw,40mm); min-height:var(--lh,60mm);
+  background:#fff; color:#000; border:1px solid #bbb;
+  padding:2.5mm 2.5mm; font-family:var(--sans); font-size:6.2pt; line-height:1.3;
+  display:flex; flex-direction:column; gap:1mm;
+}
+.label .b-stamp { font-weight:800; font-size:6.4pt; letter-spacing:.02em; text-align:center; border:.4mm solid #000; padding:.8mm; }
+.label .b-stamp.blocked { background:#000; color:#fff; }
+.label .b-stampnote { font-size:5pt; text-align:center; color:#333; }
+.label .b-brand { font-weight:700; font-size:7pt; }
+.label .b-size { font-size:8pt; font-weight:800; }
+.label .b-heading { font-size:5.2pt; text-transform:uppercase; letter-spacing:.08em; color:#444; border-bottom:.2mm solid #999; margin-top:.8mm; }
+.label .b-fibre { font-weight:600; }
+.label .b-total { font-size:5.4pt; color:#444; }
+.label .b-total.bad, .label .b-fibre.bad, .label .b-missing { color:#a00; font-weight:700; }
+.label .b-care { font-size:6pt; }
+.label .b-symbol { font-size:5pt; color:#555; border:.2mm dashed #999; padding:.5mm 1mm; display:inline-block; align-self:flex-start; }
+.label .b-symbol.muted { color:#999; font-style:italic; }
+.label .b-origin { font-weight:700; margin-top:.8mm; }
+.label .b-extra { font-size:5.4pt; color:#333; }
+.label .b-foot { font-size:4.6pt; color:#666; margin-top:auto; padding-top:1mm; border-top:.2mm solid #ccc; }
+.label .srcmark { display:none; }
+.label.showsrc .srcmark { display:block; font-size:4.4pt; color:#777; font-family:var(--mono); }
+.sizebar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:.8rem; color:var(--ink-3); margin-bottom:8px; }
+
+/* print: only the label, at its real size */
+@page { margin:8mm; }
+@media print {
+  .hero, .warnbox, .prose, .inputs, .checkscard h2, .sizebar, .btnrow, .topbar, .foot { display:none !important; }
+  .cols, .cols.calc { display:block !important; padding:0 !important; }
+  .wrap { max-width:none; padding:0; }
+  .checkscard { display:block; border:none; padding:0; }
+  .checks, .overflow-note, .mm-probe { display:none !important; }
+  .labelwrap { background:none; border:none; padding:0; display:block; overflow:visible; }
+  .label { border:.2mm solid #999; break-inside:avoid; }
+  .printnote { display:block !important; font-size:8pt; color:#444; margin-top:6mm; max-width:120mm; }
+}
+.printnote { display:none; }
+
+/* small spacing helpers — CSP forbids inline style attributes */
+.field.hint.tight { margin:6px 0 0; }
+.field.hint.lead { margin:0 0 10px; }
+.btnrow.narrow { margin-top:8px; }
+.btnrow.flush { margin-top:0; }
+.row2.spaced { margin-top:14px; }
+.seterr { margin-top:8px; color:var(--bad); }
+.seterr ul { margin:4px 0 0; padding-left:18px; }
+
+/* The label is a physical object: say so when the content outgrows the stock. */
+.overflow-note { font-size:.85rem; margin:8px 0 0; padding:9px 11px; border-radius:8px;
+  background:color-mix(in srgb,var(--bad) 8%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line)); color:var(--ink); }
+.overflow-note:empty { display:none; }
+.mm-probe { position:absolute; left:-9999px; top:0; width:100mm; height:100mm; visibility:hidden; pointer-events:none; }
